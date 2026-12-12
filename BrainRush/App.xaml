@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BrainRush.App">
+  <Application.Resources>
+    <ResourceDictionary>
+      <Color x:Key="Ink">#090B18</Color>
+      <Color x:Key="Panel">#15182B</Color>
+      <Color x:Key="Purple">#8B5CF6</Color>
+      <Color x:Key="Muted">#A5A9C3</Color>
+      <Style TargetType="Label">
+        <Setter Property="TextColor" Value="#F8FAFC" />
+      </Style>
+      <Style TargetType="Button">
+        <Setter Property="CornerRadius" Value="16" />
+        <Setter Property="Padding" Value="18,14" />
+        <Setter Property="FontAttributes" Value="Bold" />
+      </Style>
+    </ResourceDictionary>
+  </Application.Resources>
+</Application>
