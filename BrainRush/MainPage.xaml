@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BrainRush.MainPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#090B18">
+  <Grid>
+    <ScrollView>
+      <VerticalStackLayout Padding="22,28" Spacing="22">
+        <Grid ColumnDefinitions="*,Auto">
+          <VerticalStackLayout Spacing="4">
+            <Label Text="BRAINRUSH" FontSize="12" CharacterSpacing="3" TextColor="#A78BFA" FontAttributes="Bold"/>
+            <Label Text="Prêt à faire chauffer&#10;tes neurones ?" FontSize="29" FontAttributes="Bold"/>
+          </VerticalStackLayout>
+          <Label Grid.Column="1" Text="🧠" FontSize="34" VerticalOptions="Center"/>
+        </Grid>
+        <Border Padding="20" StrokeThickness="0" StrokeShape="RoundRectangle 24">
+          <Border.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+              <GradientStop Color="#6D3CE8" Offset="0"/>
+              <GradientStop Color="#283A91" Offset="1"/>
+            </LinearGradientBrush>
+          </Border.Background>
+          <VerticalStackLayout Spacing="10">
+            <Label Text="TON DÉFI DU JOUR" FontSize="11" CharacterSpacing="2" TextColor="#E9DDFF"/>
+            <Label Text="10 questions.&#10;Un cerveau en feu." FontSize="25" FontAttributes="Bold"/>
+            <Label Text="Enchaîne les bonnes réponses et bats ton record." TextColor="#E9DDFF"/>
+            <Button Text="Lancer un quiz →" Command="{Binding StartDailyCommand}" BackgroundColor="White" TextColor="#5630B8" HorizontalOptions="Start"/>
+          </VerticalStackLayout>
+        </Border>
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+          <Border Background="#15182B" Stroke="#282D49" Padding="15" StrokeShape="RoundRectangle 18">
+            <VerticalStackLayout Spacing="3">
+              <Label Text="MEILLEUR SCORE" FontSize="10" TextColor="#A5A9C3"/>
+              <Label Text="{Binding BestScore}" FontSize="27" FontAttributes="Bold"/>
+              <Label Text="points" FontSize="11" TextColor="#A5A9C3"/>
+            </VerticalStackLayout>
+          </Border>
+          <Border Grid.Column="1" Background="#15182B" Stroke="#282D49" Padding="15" StrokeShape="RoundRectangle 18">
+            <VerticalStackLayout Spacing="3">
+              <Label Text="PARTIES JOUÉES" FontSize="10" TextColor="#A5A9C3"/>
+              <Label Text="{Binding GamesPlayed}" FontSize="27" FontAttributes="Bold"/>
+              <Label Text="défis terminés" FontSize="11" TextColor="#A5A9C3"/>
+            </VerticalStackLayout>
+          </Border>
+        </Grid>
+        <Label Text="Choisis ton terrain de jeu" FontSize="19" FontAttributes="Bold"/>
+        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="12">
+          <Button Text="⚡  Quiz express" Command="{Binding StartModeCommand}" CommandParameter="Quiz express" BackgroundColor="#202440"/>
+          <Button Grid.Column="1" Text="🧩  Casse-tête" Command="{Binding StartModeCommand}" CommandParameter="Casse-tête" BackgroundColor="#202440"/>
+          <Button Grid.Row="1" Text="🔢  Calcul éclair" Command="{Binding StartModeCommand}" CommandParameter="Calcul éclair" BackgroundColor="#202440"/>
+          <Button Grid.Row="1" Grid.Column="1" Text="🔤  Mots mélangés" Command="{Binding StartModeCommand}" CommandParameter="Mots mélangés" BackgroundColor="#202440"/>
+        </Grid>
+        <Border Background="#15182B" Stroke="#282D49" Padding="16" StrokeShape="RoundRectangle 20">
+          <VerticalStackLayout Spacing="10">
+            <Label Text="Dernières performances" FontSize="16" FontAttributes="Bold"/>
+            <CollectionView ItemsSource="{Binding RecentScores}" HeightRequest="130">
+              <CollectionView.EmptyView>
+                <Label Text="Aucune partie pour le moment. À toi de jouer !" TextColor="#A5A9C3" FontSize="12"/>
+              </CollectionView.EmptyView>
+              <CollectionView.ItemTemplate>
+                <DataTemplate>
+                  <Grid ColumnDefinitions="*,Auto" Padding="0,6">
+                    <VerticalStackLayout Spacing="2">
+                      <Label Text="{Binding Mode}" FontSize="13" FontAttributes="Bold"/>
+                      <Label Text="{Binding PlayedAt, StringFormat='{0:dd/MM à HH:mm}'}" FontSize="10" TextColor="#A5A9C3"/>
+                    </VerticalStackLayout>
+                    <Label Grid.Column="1" Text="{Binding Points, StringFormat='{0} pts'}" TextColor="#A78BFA" FontAttributes="Bold" VerticalTextAlignment="Center"/>
+                  </Grid>
+                </DataTemplate>
+              </CollectionView.ItemTemplate>
+            </CollectionView>
+          </VerticalStackLayout>
+        </Border>
+      </VerticalStackLayout>
+    </ScrollView>
+    <Grid x:Name="GameOverlay" IsVisible="False" BackgroundColor="#F0090B18" Padding="24">
+      <Border Background="#15182B" Stroke="#343957" Padding="22" StrokeShape="RoundRectangle 24" VerticalOptions="Center">
+        <VerticalStackLayout Spacing="16">
+          <Grid ColumnDefinitions="*,Auto">
+            <Label Text="{Binding CurrentMode}" FontSize="13" TextColor="#A78BFA" FontAttributes="Bold"/>
+            <Label Grid.Column="1" Text="{Binding TimerText}" FontSize="18" FontAttributes="Bold"/>
+          </Grid>
+          <ProgressBar Progress="{Binding Progress}" ProgressColor="#8B5CF6"/>
+          <Label Text="{Binding ProgressText}" FontSize="11" TextColor="#A5A9C3"/>
+          <Label Text="{Binding CurrentQuestion}" FontSize="22" FontAttributes="Bold"/>
+          <VerticalStackLayout BindableLayout.ItemsSource="{Binding Answers}" Spacing="8">
+            <BindableLayout.ItemTemplate>
+              <DataTemplate>
+                <Button Text="{Binding .}" Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.AnswerCommand}" CommandParameter="{Binding .}" BackgroundColor="#252A49" HorizontalOptions="Fill"/>
+              </DataTemplate>
+            </BindableLayout.ItemTemplate>
+          </VerticalStackLayout>
+          <Label Text="{Binding Feedback}" FontSize="13" TextColor="#C4B5FD"/>
+          <Label Text="{Binding ScoreText}" FontSize="13" TextColor="#A5A9C3"/>
+          <Button Text="Quitter" Command="{Binding ExitGameCommand}" BackgroundColor="#343957"/>
+        </VerticalStackLayout>
+      </Border>
+    </Grid>
+    <Grid x:Name="ResultOverlay" IsVisible="False" BackgroundColor="#F0090B18" Padding="24">
+      <Border Background="#15182B" Stroke="#343957" Padding="24" StrokeShape="RoundRectangle 24" VerticalOptions="Center">
+        <VerticalStackLayout Spacing="14" HorizontalOptions="Center">
+          <Label Text="DÉFI TERMINÉ" TextColor="#A78BFA" FontAttributes="Bold" CharacterSpacing="2"/>
+          <Label Text="{Binding FinalScoreText}" FontSize="34" FontAttributes="Bold"/>
+          <Label Text="{Binding ResultMessage}" TextColor="#A5A9C3"/>
+          <Button Text="Rejouer" Command="{Binding ReplayCommand}" BackgroundColor="#7548E8"/>
+          <Button Text="Accueil" Command="{Binding HomeCommand}" BackgroundColor="#343957"/>
+        </VerticalStackLayout>
+      </Border>
+    </Grid>
+  </Grid>
+</ContentPage>
